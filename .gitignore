@@ -1,0 +1,29 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+
+# Runtime caches and temporary files
+.cache/
+tmp/
+
+# Camera capture output
+captures/
+save_4cam_captures/
+soft_sync_captures/
+sync_captures/
+
+# This directory is maintained as its own Git repository.
+/calibration/
