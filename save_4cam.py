@@ -23,6 +23,7 @@ OUTPUT_DIR = Path("save_4cam_captures")
 SENSOR_RESOLUTION = (1280, 800)
 SENSOR_TYPE = dai.CameraSensorType.COLOR
 OUTPUT_TYPE = dai.ImgFrame.Type.BGR888p
+ENCODER_INPUT_TYPE = dai.ImgFrame.Type.NV12
 
 
 def parse_args(argv=None):
@@ -73,6 +74,23 @@ def parse_args(argv=None):
     return args
 
 
+def extract_encoded_frames(message, expected_names):
+    received_names = set(message.getMessageNames())
+    if received_names != set(expected_names):
+        raise RuntimeError(
+            "Incomplete synchronized group: "
+            f"expected {expected_names}, received {sorted(received_names)}"
+        )
+
+    frames = {}
+    for name in expected_names:
+        frame = message[name]
+        if not isinstance(frame, dai.EncodedFrame):
+            raise RuntimeError(f"Unexpected message type for {name}: {type(frame)}")
+        frames[name] = frame
+    return frames
+
+
 def run_capture(args):
     started_at = datetime.now().astimezone()
     session_dir = args.output_dir / started_at.strftime("%Y%m%d_%H%M%S_%f")
@@ -81,6 +99,8 @@ def run_capture(args):
     sequence_gap_events = 0
     status = "completed"
     error_text = None
+    device_encoded = args.format == "jpg"
+    pipeline_frame_type = ENCODER_INPUT_TYPE if device_encoded else OUTPUT_TYPE
 
     with dai.Device() as device, dai.Pipeline(device) as pipeline:
         sockets = sorted(device.getConnectedCameras(), key=lambda socket: socket.name)
@@ -104,10 +124,21 @@ def run_capture(args):
                 sensorResolution=SENSOR_RESOLUTION,
                 sensorFps=args.fps,
             )
-            camera.requestFullResolutionOutput(
-                type=OUTPUT_TYPE,
+            camera_output = camera.requestFullResolutionOutput(
+                type=pipeline_frame_type,
                 fps=args.fps,
-            ).link(sync.inputs[socket.name])
+            )
+            if device_encoded:
+                encoder = pipeline.create(dai.node.VideoEncoder)
+                encoder.setDefaultProfilePreset(
+                    args.fps,
+                    dai.VideoEncoderProperties.Profile.MJPEG,
+                )
+                encoder.setQuality(args.jpeg_quality)
+                camera_output.link(encoder.input)
+                encoder.out.link(sync.inputs[socket.name])
+            else:
+                camera_output.link(sync.inputs[socket.name])
 
         output_queue = sync.out.createOutputQueue()
         output_queue.setMaxSize(4)
@@ -125,10 +156,11 @@ def run_capture(args):
             "sync_threshold_us": sync_threshold_us,
             "sync_attempts": SYNC_ATTEMPTS,
             "sensor_type": SENSOR_TYPE.name,
-            "frame_type": OUTPUT_TYPE.name,
+            "frame_type": pipeline_frame_type.name,
             "sensor_resolution": list(SENSOR_RESOLUTION),
             "image_format": args.format,
             "jpeg_quality": args.jpeg_quality if args.format == "jpg" else None,
+            "jpeg_encoding": "device_mjpeg" if device_encoded else None,
             "requested_groups": args.count,
             "annotated": False,
             "preview_enabled": False,
@@ -151,7 +183,11 @@ def run_capture(args):
                 if not isinstance(message, dai.MessageGroup):
                     raise RuntimeError(f"Unexpected Sync output type: {type(message)}")
 
-                frames = extract_frames(message, camera_names)
+                frames = (
+                    extract_encoded_frames(message, camera_names)
+                    if device_encoded
+                    else extract_frames(message, camera_names)
+                )
                 group_index = saved_groups + 1
                 group_dir, reference_us, span_us, sequences = save_group(
                     session_dir,
@@ -159,6 +195,7 @@ def run_capture(args):
                     frames,
                     args.format,
                     args.jpeg_quality,
+                    encoded=device_encoded,
                 )
 
                 for name, sequence in sequences.items():

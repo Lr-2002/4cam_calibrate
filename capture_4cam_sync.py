@@ -7,6 +7,7 @@ import sys
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
+from typing import Mapping, cast
 
 import cv2
 import depthai as dai
@@ -79,7 +80,7 @@ def parse_args() -> argparse.Namespace:
     return args
 
 
-def timestamp_us(frame: dai.ImgFrame) -> int:
+def timestamp_us(frame: dai.Buffer) -> int:
     timestamp = frame.getTimestampDevice()
     return (
         (timestamp.days * 86_400 + timestamp.seconds) * 1_000_000
@@ -99,10 +100,15 @@ def write_json_atomic(path: Path, data: dict[str, object]) -> None:
 def save_group(
     session_dir: Path,
     group_index: int,
-    frames: dict[str, dai.ImgFrame],
+    frames: Mapping[str, dai.ImgFrame | dai.EncodedFrame],
     image_format: str,
     jpeg_quality: int,
+    *,
+    encoded: bool = False,
 ) -> tuple[Path, int, int, dict[str, int]]:
+    if encoded and image_format != "jpg":
+        raise ValueError("encoded frames can only be saved as jpg")
+
     timestamps = {name: timestamp_us(frame) for name, frame in frames.items()}
     reference_us = min(timestamps.values())
     span_us = max(timestamps.values()) - reference_us
@@ -115,17 +121,21 @@ def save_group(
     temporary_dir.mkdir()
     try:
         camera_metadata: dict[str, object] = {}
+        parameters = (
+            [cv2.IMWRITE_JPEG_QUALITY, jpeg_quality]
+            if image_format == "jpg"
+            else [cv2.IMWRITE_PNG_COMPRESSION, 3]
+        )
         for name in sorted(frames):
             frame = frames[name]
-            image = frame.getCvFrame()
             image_path = temporary_dir / f"{name}.{image_format}"
-            parameters = (
-                [cv2.IMWRITE_JPEG_QUALITY, jpeg_quality]
-                if image_format == "jpg"
-                else [cv2.IMWRITE_PNG_COMPRESSION, 3]
-            )
-            if not cv2.imwrite(str(image_path), image, parameters):
-                raise RuntimeError(f"Failed to write image: {image_path}")
+            if encoded:
+                with image_path.open("wb") as image_file:
+                    image_file.write(memoryview(frame.getData()))
+            else:
+                image = cast(dai.ImgFrame, frame).getCvFrame()
+                if not cv2.imwrite(str(image_path), image, parameters):
+                    raise RuntimeError(f"Failed to write image: {image_path}")
             camera_metadata[name] = {
                 "file": image_path.name,
                 "sequence": frame.getSequenceNum(),
