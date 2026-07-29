@@ -1,0 +1,265 @@
+{
+  "created_at": "2026-07-27T19:10:30.938350+08:00",
+  "session_dir": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106",
+  "device_id": "19443010E13E5E2E00",
+  "model": "rational",
+  "image_size": [
+    1280,
+    800
+  ],
+  "pattern_inner_corners": [
+    11,
+    8
+  ],
+  "square_size": 1.0,
+  "cameras": {
+    "cam1": {
+      "status": "ok",
+      "socket": "CAM_A",
+      "result_file": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106/cam1/intrinsics_rational.json",
+      "debug_dir": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106/cam1_corner_check",
+      "valid_image_count": 19,
+      "rejected_image_count": 1,
+      "corner_detection_rejected_count": 0,
+      "outlier_rejected_count": 1,
+      "rms_reprojection_error_px": 0.3954999416829718,
+      "mean_view_reprojection_error_px": 0.3392902716973419,
+      "max_view_reprojection_error_px": 0.7156652475949138,
+      "camera_matrix": [
+        [
+          252.7555154194074,
+          0.0,
+          609.4611447002641
+        ],
+        [
+          0.0,
+          252.27620170826063,
+          439.8050377746757
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion_coefficients": [
+        0.24282252053293849,
+        0.007202723443454394,
+        -9.610090365750999e-05,
+        -0.00015027351952593714,
+        1.3769597271237281e-05,
+        0.4810724226852157,
+        0.03555345459462549,
+        0.0002875382322691205,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_coefficient_order": [
+        "k1",
+        "k2",
+        "p1",
+        "p2",
+        "k3",
+        "k4",
+        "k5",
+        "k6",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "tau_x",
+        "tau_y"
+      ]
+    },
+    "cam2": {
+      "status": "ok",
+      "socket": "CAM_B",
+      "result_file": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106/cam2/intrinsics_rational.json",
+      "debug_dir": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106/cam2_corner_check",
+      "valid_image_count": 20,
+      "rejected_image_count": 1,
+      "corner_detection_rejected_count": 1,
+      "outlier_rejected_count": 0,
+      "rms_reprojection_error_px": 0.43773660063863523,
+      "mean_view_reprojection_error_px": 0.35222121642853144,
+      "max_view_reprojection_error_px": 0.9172084706975943,
+      "camera_matrix": [
+        [
+          250.51864549671836,
+          0.0,
+          643.3445156358647
+        ],
+        [
+          0.0,
+          250.48955758392958,
+          381.40146209941526
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion_coefficients": [
+        0.29317318287207533,
+        0.012109497764755778,
+        0.0002532098213747104,
+        0.0001001669397542477,
+        3.0077415430303104e-05,
+        0.5297364184406156,
+        0.05016211800659235,
+        0.000622654303351539,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_coefficient_order": [
+        "k1",
+        "k2",
+        "p1",
+        "p2",
+        "k3",
+        "k4",
+        "k5",
+        "k6",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "tau_x",
+        "tau_y"
+      ]
+    },
+    "cam3": {
+      "status": "ok",
+      "socket": "CAM_C",
+      "result_file": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106/cam3/intrinsics_rational.json",
+      "debug_dir": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106/cam3_corner_check",
+      "valid_image_count": 18,
+      "rejected_image_count": 3,
+      "corner_detection_rejected_count": 2,
+      "outlier_rejected_count": 1,
+      "rms_reprojection_error_px": 0.4236800632863258,
+      "mean_view_reprojection_error_px": 0.3642605878236192,
+      "max_view_reprojection_error_px": 0.9803999951353336,
+      "camera_matrix": [
+        [
+          249.6521235175776,
+          0.0,
+          630.0880210602953
+        ],
+        [
+          0.0,
+          249.26166099181253,
+          383.713693135341
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion_coefficients": [
+        0.3208537737375141,
+        0.0203679231695997,
+        0.00038407116400760274,
+        0.0003732615010370376,
+        0.00011894105459394125,
+        0.5552584925204022,
+        0.06627946786176193,
+        0.0015665895046107724,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_coefficient_order": [
+        "k1",
+        "k2",
+        "p1",
+        "p2",
+        "k3",
+        "k4",
+        "k5",
+        "k6",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "tau_x",
+        "tau_y"
+      ]
+    },
+    "cam4": {
+      "status": "ok",
+      "socket": "CAM_D",
+      "result_file": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106/cam4/intrinsics_rational.json",
+      "debug_dir": "/home/descfly/4cam_calibrate/calibration_images/20260727_184549_669106/cam4_corner_check",
+      "valid_image_count": 18,
+      "rejected_image_count": 2,
+      "corner_detection_rejected_count": 1,
+      "outlier_rejected_count": 1,
+      "rms_reprojection_error_px": 0.3747295701866275,
+      "mean_view_reprojection_error_px": 0.2763338308185094,
+      "max_view_reprojection_error_px": 0.9824437018617078,
+      "camera_matrix": [
+        [
+          252.08420806865462,
+          0.0,
+          620.7208526177827
+        ],
+        [
+          0.0,
+          251.48523087839547,
+          419.30836368320666
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion_coefficients": [
+        14.900652327654255,
+        3.322040401874834,
+        -0.0006513602464249292,
+        -0.00015648192362299198,
+        0.058230673099016736,
+        15.105200663871065,
+        6.875418989729653,
+        0.40546281136113826,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_coefficient_order": [
+        "k1",
+        "k2",
+        "p1",
+        "p2",
+        "k3",
+        "k4",
+        "k5",
+        "k6",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "tau_x",
+        "tau_y"
+      ]
+    }
+  }
+}
